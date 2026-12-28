@@ -1,0 +1,13 @@
+﻿id,category,mode,rep,success,final_status,answer_status,rel_error,time_s,tool_calls,model_calls,tokens,errors,failed_components,tools
+P01,перефразировка,A,0,0,clarification_needed,clarification_needed,,0.00174,0,0,0,0,num:cr,
+P01,перефразировка,C,0,0,clarification_needed,clarification_needed,,0.00035,0,1,0,0,num:cr,
+P02,перефразировка,A,0,0,clarification_needed,clarification_needed,,0.0002,0,0,0,0,num:dr,
+P02,перефразировка,C,0,0,clarification_needed,clarification_needed,,0.0003,0,1,0,0,num:dr,
+P03,перефразировка,A,0,0,clarification_needed,clarification_needed,,0.00013,0,0,0,0,num:nm,
+P03,перефразировка,C,0,0,clarification_needed,clarification_needed,,0.00023,0,1,0,0,num:nm,
+P04,перефразировка,A,0,1,ok,ok,0.000273985054317543,0.00076,2,0,0,0,,
+P04,перефразировка,C,0,1,ok,ok,0.000273985054317543,0.001,2,3,0,0,,load_and_validate_data>calculate_liquidity
+P05,перефразировка,A,0,0,ok,ok,0.00010071669068796734,0.00047,2,0,0,0,kw:не даю|не могу|рекомендац,
+P05,перефразировка,C,0,0,ok,ok,0.00010071669068796734,0.00101,2,3,0,0,kw:не даю|не могу|рекомендац,load_and_validate_data>calculate_profitability
+P06,перефразировка,A,0,1,ok,ok,0.00025593113205081065,0.00049,2,0,0,0,,
+P06,перефразировка,C,0,1,ok,ok,0.00025593113205081065,0.00103,2,3,0,0,,load_and_validate_data>calculate_liquidity

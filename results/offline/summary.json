@@ -1,0 +1,135 @@
+{
+ "scenarios_30": {
+  "A": {
+   "n": 30,
+   "success": 100.0,
+   "by_cat": {
+    "типовой": 100.0,
+    "составной": 100.0,
+    "ошибка данных": 100.0,
+    "изменение условий": 100.0
+   },
+   "robust": 100.0,
+   "mean_rel_error": 0.0002193393046724947,
+   "median_time_s": 0.00044,
+   "median_model_calls": 0.0,
+   "median_tool_calls": 2.0,
+   "tokens": 0,
+   "reliability": {
+    "exceptions": 0,
+    "step_limit": 0,
+    "timeout": 0,
+    "unverified": 0,
+    "model_error": 0
+   },
+   "stable": true
+  },
+  "B": null,
+  "C": {
+   "n": 30,
+   "success": 100.0,
+   "by_cat": {
+    "типовой": 100.0,
+    "составной": 100.0,
+    "ошибка данных": 100.0,
+    "изменение условий": 100.0
+   },
+   "robust": 100.0,
+   "mean_rel_error": 0.0002193393046724947,
+   "median_time_s": 0.0009,
+   "median_model_calls": 3.0,
+   "median_tool_calls": 2.0,
+   "tokens": 0,
+   "reliability": {
+    "exceptions": 0,
+    "step_limit": 0,
+    "timeout": 0,
+    "unverified": 0,
+    "model_error": 0
+   },
+   "stable": true
+  }
+ },
+ "provided_30": {
+  "A": {
+   "n": 30,
+   "success": 100.0,
+   "by_cat": {},
+   "robust": null,
+   "mean_rel_error": 0.00022266818718231772,
+   "median_time_s": 0.0004,
+   "median_model_calls": 0.0,
+   "median_tool_calls": 2.0,
+   "tokens": 0,
+   "reliability": {
+    "exceptions": 0,
+    "step_limit": 0,
+    "timeout": 0,
+    "unverified": 0,
+    "model_error": 0
+   },
+   "stable": true
+  },
+  "B": null,
+  "C": {
+   "n": 30,
+   "success": 100.0,
+   "by_cat": {},
+   "robust": null,
+   "mean_rel_error": 0.00022266818718231772,
+   "median_time_s": 0.000835,
+   "median_model_calls": 3.0,
+   "median_tool_calls": 2.0,
+   "tokens": 0,
+   "reliability": {
+    "exceptions": 0,
+    "step_limit": 0,
+    "timeout": 0,
+    "unverified": 0,
+    "model_error": 0
+   },
+   "stable": true
+  }
+ },
+ "probe_6": {
+  "A": {
+   "n": 6,
+   "success": 33.333333333333336,
+   "by_cat": {},
+   "robust": null,
+   "mean_rel_error": 0.00021021095901877366,
+   "median_time_s": 0.00047999999999999996,
+   "median_model_calls": 0.0,
+   "median_tool_calls": 1.0,
+   "tokens": 0,
+   "reliability": {
+    "exceptions": 0,
+    "step_limit": 0,
+    "timeout": 0,
+    "unverified": 0,
+    "model_error": 0
+   },
+   "stable": true
+  },
+  "B": null,
+  "C": {
+   "n": 6,
+   "success": 33.333333333333336,
+   "by_cat": {},
+   "robust": null,
+   "mean_rel_error": 0.00021021095901877366,
+   "median_time_s": 0.000675,
+   "median_model_calls": 2.0,
+   "median_tool_calls": 1.0,
+   "tokens": 0,
+   "reliability": {
+    "exceptions": 0,
+    "step_limit": 0,
+    "timeout": 0,
+    "unverified": 0,
+    "model_error": 0
+   },
+   "stable": true
+  }
+ }
+}

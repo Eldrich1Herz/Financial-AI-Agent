@@ -1,0 +1,21 @@
+{
+ "provider": "offline_policy",
+ "base_url": "",
+ "model": "",
+ "api_key_env": "LLM_API_KEY",
+ "temperature": 0.0,
+ "max_steps": 10,
+ "max_model_calls": 12,
+ "task_timeout_s": 60.0,
+ "request_timeout_s": 30.0,
+ "max_retries": 2,
+ "max_repeat": 2,
+ "max_consecutive_errors": 3,
+ "max_observation_chars": 6000,
+ "budget_max_requests": 500,
+ "data_dir": "/home/claude/fin_agent/data",
+ "suite": "scenarios_30",
+ "modes": "A,B,C",
+ "repeats": 3,
+ "note": "offline_policy = правила, не LLM"
+}

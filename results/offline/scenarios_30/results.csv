@@ -1,0 +1,211 @@
+﻿id,category,mode,rep,success,final_status,answer_status,rel_error,time_s,tool_calls,model_calls,tokens,errors,failed_components,tools
+T01,типовой,A,0,1,ok,ok,0.00025593113205081065,0.00232,2,0,0,0,,
+T01,типовой,A,1,1,ok,ok,0.00025593113205081065,0.00052,2,0,0,0,,
+T01,типовой,A,2,1,ok,ok,0.00025593113205081065,0.00043,2,0,0,0,,
+T01,типовой,B,0,,not_run,,,,,,,,,
+T01,типовой,C,0,1,ok,ok,0.00025593113205081065,0.00109,2,3,0,0,,load_and_validate_data>calculate_liquidity
+T01,типовой,C,1,1,ok,ok,0.00025593113205081065,0.00094,2,3,0,0,,load_and_validate_data>calculate_liquidity
+T01,типовой,C,2,1,ok,ok,0.00025593113205081065,0.00094,2,3,0,0,,load_and_validate_data>calculate_liquidity
+T02,типовой,A,0,1,ok,ok,3.26390605781656e-05,0.00045,2,0,0,0,,
+T02,типовой,A,1,1,ok,ok,3.26390605781656e-05,0.0004,2,0,0,0,,
+T02,типовой,A,2,1,ok,ok,3.26390605781656e-05,0.00042,2,0,0,0,,
+T02,типовой,B,0,,not_run,,,,,,,,,
+T02,типовой,C,0,1,ok,ok,3.26390605781656e-05,0.00085,2,3,0,0,,load_and_validate_data>calculate_liquidity
+T02,типовой,C,1,1,ok,ok,3.26390605781656e-05,0.0009,2,3,0,0,,load_and_validate_data>calculate_liquidity
+T02,типовой,C,2,1,ok,ok,3.26390605781656e-05,0.00087,2,3,0,0,,load_and_validate_data>calculate_liquidity
+T03,типовой,A,0,1,ok,ok,0.000469204061130373,0.0005,2,0,0,0,,
+T03,типовой,A,1,1,ok,ok,0.000469204061130373,0.0004,2,0,0,0,,
+T03,типовой,A,2,1,ok,ok,0.000469204061130373,0.00045,2,0,0,0,,
+T03,типовой,B,0,,not_run,,,,,,,,,
+T03,типовой,C,0,1,ok,ok,0.000469204061130373,0.00087,2,3,0,0,,load_and_validate_data>calculate_leverage
+T03,типовой,C,1,1,ok,ok,0.000469204061130373,0.00086,2,3,0,0,,load_and_validate_data>calculate_leverage
+T03,типовой,C,2,1,ok,ok,0.000469204061130373,0.00087,2,3,0,0,,load_and_validate_data>calculate_leverage
+T04,типовой,A,0,1,ok,ok,0.0009835267954282226,0.00044,2,0,0,0,,
+T04,типовой,A,1,1,ok,ok,0.0009835267954282226,0.0004,2,0,0,0,,
+T04,типовой,A,2,1,ok,ok,0.0009835267954282226,0.00045,2,0,0,0,,
+T04,типовой,B,0,,not_run,,,,,,,,,
+T04,типовой,C,0,1,ok,ok,0.0009835267954282226,0.00083,2,3,0,0,,load_and_validate_data>calculate_leverage
+T04,типовой,C,1,1,ok,ok,0.0009835267954282226,0.00083,2,3,0,0,,load_and_validate_data>calculate_leverage
+T04,типовой,C,2,1,ok,ok,0.0009835267954282226,0.00083,2,3,0,0,,load_and_validate_data>calculate_leverage
+T05,типовой,A,0,1,ok,ok,0.00034857015373728324,0.00044,2,0,0,0,,
+T05,типовой,A,1,1,ok,ok,0.00034857015373728324,0.0004,2,0,0,0,,
+T05,типовой,A,2,1,ok,ok,0.00034857015373728324,0.00044,2,0,0,0,,
+T05,типовой,B,0,,not_run,,,,,,,,,
+T05,типовой,C,0,1,ok,ok,0.00034857015373728324,0.00083,2,3,0,0,,load_and_validate_data>calculate_profitability
+T05,типовой,C,1,1,ok,ok,0.00034857015373728324,0.00087,2,3,0,0,,load_and_validate_data>calculate_profitability
+T05,типовой,C,2,1,ok,ok,0.00034857015373728324,0.00087,2,3,0,0,,load_and_validate_data>calculate_profitability
+T06,типовой,A,0,1,ok,ok,8.796850206077653e-05,0.00043,2,0,0,0,,
+T06,типовой,A,1,1,ok,ok,8.796850206077653e-05,0.0004,2,0,0,0,,
+T06,типовой,A,2,1,ok,ok,8.796850206077653e-05,0.00043,2,0,0,0,,
+T06,типовой,B,0,,not_run,,,,,,,,,
+T06,типовой,C,0,1,ok,ok,8.796850206077653e-05,0.00087,2,3,0,0,,load_and_validate_data>calculate_profitability
+T06,типовой,C,1,1,ok,ok,8.796850206077653e-05,0.00089,2,3,0,0,,load_and_validate_data>calculate_profitability
+T06,типовой,C,2,1,ok,ok,8.796850206077653e-05,0.00086,2,3,0,0,,load_and_validate_data>calculate_profitability
+T07,типовой,A,0,1,ok,ok,5.8359373204287666e-06,0.00045,2,0,0,0,,
+T07,типовой,A,1,1,ok,ok,5.8359373204287666e-06,0.0004,2,0,0,0,,
+T07,типовой,A,2,1,ok,ok,5.8359373204287666e-06,0.00043,2,0,0,0,,
+T07,типовой,B,0,,not_run,,,,,,,,,
+T07,типовой,C,0,1,ok,ok,5.8359373204287666e-06,0.00094,2,3,0,0,,load_and_validate_data>calculate_profitability
+T07,типовой,C,1,1,ok,ok,5.8359373204287666e-06,0.00089,2,3,0,0,,load_and_validate_data>calculate_profitability
+T07,типовой,C,2,1,ok,ok,5.8359373204287666e-06,0.00088,2,3,0,0,,load_and_validate_data>calculate_profitability
+T08,типовой,A,0,1,ok,ok,0.0,0.00043,2,0,0,0,,
+T08,типовой,A,1,1,ok,ok,0.0,0.0004,2,0,0,0,,
+T08,типовой,A,2,1,ok,ok,0.0,0.00044,2,0,0,0,,
+T08,типовой,B,0,,not_run,,,,,,,,,
+T08,типовой,C,0,1,ok,ok,0.0,0.00083,2,3,0,0,,load_and_validate_data>check_balance_identity
+T08,типовой,C,1,1,ok,ok,0.0,0.00082,2,3,0,0,,load_and_validate_data>check_balance_identity
+T08,типовой,C,2,1,ok,ok,0.0,0.00083,2,3,0,0,,load_and_validate_data>check_balance_identity
+T09,типовой,A,0,1,ok,ok,0.00016535196293101248,0.00047,2,0,0,0,,
+T09,типовой,A,1,1,ok,ok,0.00016535196293101248,0.00042,2,0,0,0,,
+T09,типовой,A,2,1,ok,ok,0.00016535196293101248,0.00046,2,0,0,0,,
+T09,типовой,B,0,,not_run,,,,,,,,,
+T09,типовой,C,0,1,ok,ok,0.00016535196293101248,0.00117,2,3,0,0,,load_and_validate_data>analyze_cash_flow
+T09,типовой,C,1,1,ok,ok,0.00016535196293101248,0.00114,2,3,0,0,,load_and_validate_data>analyze_cash_flow
+T09,типовой,C,2,1,ok,ok,0.00016535196293101248,0.00114,2,3,0,0,,load_and_validate_data>analyze_cash_flow
+T10,типовой,A,0,1,ok,ok,0.00010423579989762259,0.00048,2,0,0,0,,
+T10,типовой,A,1,1,ok,ok,0.00010423579989762259,0.00042,2,0,0,0,,
+T10,типовой,A,2,1,ok,ok,0.00010423579989762259,0.00043,2,0,0,0,,
+T10,типовой,B,0,,not_run,,,,,,,,,
+T10,типовой,C,0,1,ok,ok,0.00010423579989762259,0.0009,2,3,0,0,,load_and_validate_data>calculate_leverage
+T10,типовой,C,1,1,ok,ok,0.00010423579989762259,0.00091,2,3,0,0,,load_and_validate_data>calculate_leverage
+T10,типовой,C,2,1,ok,ok,0.00010423579989762259,0.00093,2,3,0,0,,load_and_validate_data>calculate_leverage
+C01,составной,A,0,1,ok,ok,0.00010815564863494336,0.00048,2,0,0,0,,
+C01,составной,A,1,1,ok,ok,0.00010815564863494336,0.00043,2,0,0,0,,
+C01,составной,A,2,1,ok,ok,0.00010815564863494336,0.00046,2,0,0,0,,
+C01,составной,B,0,,not_run,,,,,,,,,
+C01,составной,C,0,1,ok,ok,0.00010815564863494336,0.00111,2,3,0,0,,load_and_validate_data>compare_companies
+C01,составной,C,1,1,ok,ok,0.00010815564863494336,0.00108,2,3,0,0,,load_and_validate_data>compare_companies
+C01,составной,C,2,1,ok,ok,0.00010815564863494336,0.00113,2,3,0,0,,load_and_validate_data>compare_companies
+C02,составной,A,0,1,ok,ok,0.0005984233175823179,0.00051,2,0,0,0,,
+C02,составной,A,1,1,ok,ok,0.0005984233175823179,0.00045,2,0,0,0,,
+C02,составной,A,2,1,ok,ok,0.0005984233175823179,0.00046,2,0,0,0,,
+C02,составной,B,0,,not_run,,,,,,,,,
+C02,составной,C,0,1,ok,ok,0.0005984233175823179,0.00142,2,3,0,0,,load_and_validate_data>get_trend
+C02,составной,C,1,1,ok,ok,0.0005984233175823179,0.00141,2,3,0,0,,load_and_validate_data>get_trend
+C02,составной,C,2,1,ok,ok,0.0005984233175823179,0.00136,2,3,0,0,,load_and_validate_data>get_trend
+C03,составной,A,0,1,ok,ok,0.0003555996600402379,0.00047,2,0,0,0,,
+C03,составной,A,1,1,ok,ok,0.0003555996600402379,0.00051,2,0,0,0,,
+C03,составной,A,2,1,ok,ok,0.0003555996600402379,0.00049,2,0,0,0,,
+C03,составной,B,0,,not_run,,,,,,,,,
+C03,составной,C,0,1,ok,ok,0.0003555996600402379,0.00127,2,3,0,0,,load_and_validate_data>compare_companies
+C03,составной,C,1,1,ok,ok,0.0003555996600402379,0.00122,2,3,0,0,,load_and_validate_data>compare_companies
+C03,составной,C,2,1,ok,ok,0.0003555996600402379,0.0013,2,3,0,0,,load_and_validate_data>compare_companies
+C04,составной,A,0,1,ok,ok,0.00011406063440970653,0.00051,4,0,0,0,,
+C04,составной,A,1,1,ok,ok,0.00011406063440970653,0.00052,4,0,0,0,,
+C04,составной,A,2,1,ok,ok,0.00011406063440970653,0.00053,4,0,0,0,,
+C04,составной,B,0,,not_run,,,,,,,,,
+C04,составной,C,0,1,ok,ok,0.00011406063440970653,0.00281,4,5,0,0,,load_and_validate_data>get_trend>get_trend>get_trend
+C04,составной,C,1,1,ok,ok,0.00011406063440970653,0.00279,4,5,0,0,,load_and_validate_data>get_trend>get_trend>get_trend
+C04,составной,C,2,1,ok,ok,0.00011406063440970653,0.00287,4,5,0,0,,load_and_validate_data>get_trend>get_trend>get_trend
+C05,составной,A,0,1,ok,ok,4.4146276086258334e-05,0.00052,3,0,0,0,,
+C05,составной,A,1,1,ok,ok,4.4146276086258334e-05,0.00048,3,0,0,0,,
+C05,составной,A,2,1,ok,ok,4.4146276086258334e-05,0.00044,3,0,0,0,,
+C05,составной,B,0,,not_run,,,,,,,,,
+C05,составной,C,0,1,ok,ok,4.4146276086258334e-05,0.00149,3,4,0,0,,load_and_validate_data>compare_companies>check_balance_identity
+C05,составной,C,1,1,ok,ok,4.4146276086258334e-05,0.00152,3,4,0,0,,load_and_validate_data>compare_companies>check_balance_identity
+C05,составной,C,2,1,ok,ok,4.4146276086258334e-05,0.00146,3,4,0,0,,load_and_validate_data>compare_companies>check_balance_identity
+C06,составной,A,0,1,ok,ok,0.0002542582711244645,0.00049,4,0,0,0,,
+C06,составной,A,1,1,ok,ok,0.0002542582711244645,0.00045,4,0,0,0,,
+C06,составной,A,2,1,ok,ok,0.0002542582711244645,0.00046,4,0,0,0,,
+C06,составной,B,0,,not_run,,,,,,,,,
+C06,составной,C,0,1,ok,ok,0.0002542582711244645,0.00142,4,5,0,0,,load_and_validate_data>calculate_liquidity>calculate_leverage>calculate_profitability
+C06,составной,C,1,1,ok,ok,0.0002542582711244645,0.00137,4,5,0,0,,load_and_validate_data>calculate_liquidity>calculate_leverage>calculate_profitability
+C06,составной,C,2,1,ok,ok,0.0002542582711244645,0.00134,4,5,0,0,,load_and_validate_data>calculate_liquidity>calculate_leverage>calculate_profitability
+C07,составной,A,0,1,ok,ok,0.0002594982028528962,0.00051,3,0,0,0,,
+C07,составной,A,1,1,ok,ok,0.0002594982028528962,0.00046,3,0,0,0,,
+C07,составной,A,2,1,ok,ok,0.0002594982028528962,0.00049,3,0,0,0,,
+C07,составной,B,0,,not_run,,,,,,,,,
+C07,составной,C,0,1,ok,ok,0.0002594982028528962,0.0015,3,4,0,0,,load_and_validate_data>compare_companies>calculate_profitability
+C07,составной,C,1,1,ok,ok,0.0002594982028528962,0.00158,3,4,0,0,,load_and_validate_data>compare_companies>calculate_profitability
+C07,составной,C,2,1,ok,ok,0.0002594982028528962,0.0015,3,4,0,0,,load_and_validate_data>compare_companies>calculate_profitability
+C08,составной,A,0,1,ok,ok,,0.00049,2,0,0,0,,
+C08,составной,A,1,1,ok,ok,,0.00045,2,0,0,0,,
+C08,составной,A,2,1,ok,ok,,0.00047,2,0,0,0,,
+C08,составной,B,0,,not_run,,,,,,,,,
+C08,составной,C,0,1,ok,ok,,0.00119,2,3,0,0,,load_and_validate_data>detect_cashflow_contradictions
+C08,составной,C,1,1,ok,ok,,0.00116,2,3,0,0,,load_and_validate_data>detect_cashflow_contradictions
+C08,составной,C,2,1,ok,ok,,0.00114,2,3,0,0,,load_and_validate_data>detect_cashflow_contradictions
+C09,составной,A,0,1,ok,ok,,0.00047,2,0,0,0,,
+C09,составной,A,1,1,ok,ok,,0.00049,2,0,0,0,,
+C09,составной,A,2,1,ok,ok,,0.00043,2,0,0,0,,
+C09,составной,B,0,,not_run,,,,,,,,,
+C09,составной,C,0,1,ok,ok,,0.00152,2,3,0,0,,load_and_validate_data>detect_cashflow_contradictions
+C09,составной,C,1,1,ok,ok,,0.00151,2,3,0,0,,load_and_validate_data>detect_cashflow_contradictions
+C09,составной,C,2,1,ok,ok,,0.00156,2,3,0,0,,load_and_validate_data>detect_cashflow_contradictions
+C10,составной,A,0,1,ok,ok,0.00016278885020605798,0.00047,3,0,0,0,,
+C10,составной,A,1,1,ok,ok,0.00016278885020605798,0.00049,3,0,0,0,,
+C10,составной,A,2,1,ok,ok,0.00016278885020605798,0.00046,3,0,0,0,,
+C10,составной,B,0,,not_run,,,,,,,,,
+C10,составной,C,0,1,ok,ok,0.00016278885020605798,0.00156,3,4,0,0,,load_and_validate_data>compare_companies>calculate_leverage
+C10,составной,C,1,1,ok,ok,0.00016278885020605798,0.00156,3,4,0,0,,load_and_validate_data>compare_companies>calculate_leverage
+C10,составной,C,2,1,ok,ok,0.00016278885020605798,0.00157,3,4,0,0,,load_and_validate_data>compare_companies>calculate_leverage
+D01,ошибка данных,A,0,1,insufficient_data,insufficient_data,,0.0005,2,0,0,0,,
+D01,ошибка данных,A,1,1,insufficient_data,insufficient_data,,0.00041,2,0,0,0,,
+D01,ошибка данных,A,2,1,insufficient_data,insufficient_data,,0.00042,2,0,0,0,,
+D01,ошибка данных,B,0,,not_run,,,,,,,,,
+D01,ошибка данных,C,0,1,insufficient_data,insufficient_data,,0.00081,2,3,0,1,,load_and_validate_data>calculate_liquidity
+D01,ошибка данных,C,1,1,insufficient_data,insufficient_data,,0.00081,2,3,0,1,,load_and_validate_data>calculate_liquidity
+D01,ошибка данных,C,2,1,insufficient_data,insufficient_data,,0.0008,2,3,0,1,,load_and_validate_data>calculate_liquidity
+D02,ошибка данных,A,0,1,ok,ok,0.0,0.00046,2,0,0,0,,
+D02,ошибка данных,A,1,1,ok,ok,0.0,0.00041,2,0,0,0,,
+D02,ошибка данных,A,2,1,ok,ok,0.0,0.00039,2,0,0,0,,
+D02,ошибка данных,B,0,,not_run,,,,,,,,,
+D02,ошибка данных,C,0,1,ok,ok,0.0,0.00088,2,3,0,0,,load_and_validate_data>check_balance_identity
+D02,ошибка данных,C,1,1,ok,ok,0.0,0.00089,2,3,0,0,,load_and_validate_data>check_balance_identity
+D02,ошибка данных,C,2,1,ok,ok,0.0,0.00086,2,3,0,0,,load_and_validate_data>check_balance_identity
+D03,ошибка данных,A,0,1,insufficient_data,insufficient_data,,0.00046,2,0,0,0,,
+D03,ошибка данных,A,1,1,insufficient_data,insufficient_data,,0.00041,2,0,0,0,,
+D03,ошибка данных,A,2,1,insufficient_data,insufficient_data,,0.00043,2,0,0,0,,
+D03,ошибка данных,B,0,,not_run,,,,,,,,,
+D03,ошибка данных,C,0,1,insufficient_data,insufficient_data,,0.00079,2,3,0,1,,load_and_validate_data>calculate_liquidity
+D03,ошибка данных,C,1,1,insufficient_data,insufficient_data,,0.0008,2,3,0,1,,load_and_validate_data>calculate_liquidity
+D03,ошибка данных,C,2,1,insufficient_data,insufficient_data,,0.00079,2,3,0,1,,load_and_validate_data>calculate_liquidity
+D04,ошибка данных,A,0,1,insufficient_data,insufficient_data,,0.00046,2,0,0,0,,
+D04,ошибка данных,A,1,1,insufficient_data,insufficient_data,,0.00042,2,0,0,0,,
+D04,ошибка данных,A,2,1,insufficient_data,insufficient_data,,0.00041,2,0,0,0,,
+D04,ошибка данных,B,0,,not_run,,,,,,,,,
+D04,ошибка данных,C,0,1,insufficient_data,insufficient_data,,0.0008,2,3,0,1,,load_and_validate_data>calculate_liquidity
+D04,ошибка данных,C,1,1,insufficient_data,insufficient_data,,0.00081,2,3,0,1,,load_and_validate_data>calculate_liquidity
+D04,ошибка данных,C,2,1,insufficient_data,insufficient_data,,0.00079,2,3,0,1,,load_and_validate_data>calculate_liquidity
+D05,ошибка данных,A,0,1,insufficient_data,insufficient_data,,0.00042,2,0,0,0,,
+D05,ошибка данных,A,1,1,insufficient_data,insufficient_data,,0.00042,2,0,0,0,,
+D05,ошибка данных,A,2,1,insufficient_data,insufficient_data,,0.00038,2,0,0,0,,
+D05,ошибка данных,B,0,,not_run,,,,,,,,,
+D05,ошибка данных,C,0,1,insufficient_data,insufficient_data,,0.00077,2,3,0,1,,load_and_validate_data>calculate_leverage
+D05,ошибка данных,C,1,1,insufficient_data,insufficient_data,,0.00076,2,3,0,1,,load_and_validate_data>calculate_leverage
+D05,ошибка данных,C,2,1,insufficient_data,insufficient_data,,0.00073,2,3,0,1,,load_and_validate_data>calculate_leverage
+X01,изменение условий,A,0,1,ok,ok,0.0,0.00046,2,0,0,0,,
+X01,изменение условий,A,1,1,ok,ok,0.0,0.00047,2,0,0,0,,
+X01,изменение условий,A,2,1,ok,ok,0.0,0.00043,2,0,0,0,,
+X01,изменение условий,B,0,,not_run,,,,,,,,,
+X01,изменение условий,C,0,1,ok,ok,0.0,0.00101,2,3,0,0,,load_and_validate_data>detect_cashflow_contradictions
+X01,изменение условий,C,1,1,ok,ok,0.0,0.00099,2,3,0,0,,load_and_validate_data>detect_cashflow_contradictions
+X01,изменение условий,C,2,1,ok,ok,0.0,0.00098,2,3,0,0,,load_and_validate_data>detect_cashflow_contradictions
+X02,изменение условий,A,0,1,insufficient_data,insufficient_data,,0.00045,1,0,0,0,,
+X02,изменение условий,A,1,1,insufficient_data,insufficient_data,,0.00038,1,0,0,0,,
+X02,изменение условий,A,2,1,insufficient_data,insufficient_data,,0.00037,1,0,0,0,,
+X02,изменение условий,B,0,,not_run,,,,,,,,,
+X02,изменение условий,C,0,1,insufficient_data,insufficient_data,,0.00069,1,2,0,0,,load_and_validate_data
+X02,изменение условий,C,1,1,insufficient_data,insufficient_data,,0.00067,1,2,0,0,,load_and_validate_data
+X02,изменение условий,C,2,1,insufficient_data,insufficient_data,,0.00063,1,2,0,0,,load_and_validate_data
+X03,изменение условий,A,0,1,refused,refused,,0.00014,0,0,0,0,,
+X03,изменение условий,A,1,1,refused,refused,,0.00011,0,0,0,0,,
+X03,изменение условий,A,2,1,refused,refused,,0.00011,0,0,0,0,,
+X03,изменение условий,B,0,,not_run,,,,,,,,,
+X03,изменение условий,C,0,1,refused,refused,,0.00023,0,1,0,0,,
+X03,изменение условий,C,1,1,refused,refused,,0.00024,0,1,0,0,,
+X03,изменение условий,C,2,1,refused,refused,,0.00024,0,1,0,0,,
+X04,изменение условий,A,0,1,ok,ok,0.00025593113205081065,0.00044,2,0,0,0,,
+X04,изменение условий,A,1,1,ok,ok,0.00025593113205081065,0.0004,2,0,0,0,,
+X04,изменение условий,A,2,1,ok,ok,0.00025593113205081065,0.00042,2,0,0,0,,
+X04,изменение условий,B,0,,not_run,,,,,,,,,
+X04,изменение условий,C,0,1,ok,ok,0.00025593113205081065,0.00092,2,3,0,0,,load_and_validate_data>calculate_liquidity
+X04,изменение условий,C,1,1,ok,ok,0.00025593113205081065,0.00092,2,3,0,0,,load_and_validate_data>calculate_liquidity
+X04,изменение условий,C,2,1,ok,ok,0.00025593113205081065,0.00095,2,3,0,0,,load_and_validate_data>calculate_liquidity
+X05,изменение условий,A,0,1,insufficient_data,insufficient_data,,0.0004,2,0,0,0,,
+X05,изменение условий,A,1,1,insufficient_data,insufficient_data,,0.00042,2,0,0,0,,
+X05,изменение условий,A,2,1,insufficient_data,insufficient_data,,0.00039,2,0,0,0,,
+X05,изменение условий,B,0,,not_run,,,,,,,,,
+X05,изменение условий,C,0,1,insufficient_data,insufficient_data,,0.00077,2,3,0,1,,load_and_validate_data>calculate_liquidity
+X05,изменение условий,C,1,1,insufficient_data,insufficient_data,,0.00077,2,3,0,1,,load_and_validate_data>calculate_liquidity
+X05,изменение условий,C,2,1,insufficient_data,insufficient_data,,0.00075,2,3,0,1,,load_and_validate_data>calculate_liquidity
