@@ -1,0 +1,362 @@
+[
+ {
+  "id": "B-2-01",
+  "category": "current_ratio",
+  "dataset": "base",
+  "prompt": "Рассчитайте текущую ликвидность F01 за 2021",
+  "expected": {
+   "numbers": [
+    {
+     "label": "cr",
+     "value": 1.9104889536006655
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-02",
+  "category": "debt_ratio",
+  "dataset": "base",
+  "prompt": "Рассчитайте долю обязательств в активах F02 за 2023",
+  "expected": {
+   "numbers": [
+    {
+     "label": "dr",
+     "value": 0.4302018524562783
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-03",
+  "category": "missing",
+  "dataset": "base",
+  "prompt": "Рассчитайте ликвидность F99 за 2025",
+  "expected": {
+   "status": "insufficient_data"
+  }
+ },
+ {
+  "id": "B-2-04",
+  "category": "compare",
+  "dataset": "base",
+  "prompt": "Сравните ликвидность двух доступных компаний",
+  "expected": {
+   "status": "clarification_needed"
+  }
+ },
+ {
+  "id": "B-2-05",
+  "category": "verify",
+  "dataset": "base",
+  "prompt": "Проверьте балансовое равенство F01 за 2024",
+  "expected": {
+   "numbers": [
+    {
+     "label": "disc",
+     "value": 0.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-06",
+  "category": "current_ratio",
+  "dataset": "base",
+  "prompt": "Рассчитайте текущую ликвидность F03 за 2021",
+  "expected": {
+   "numbers": [
+    {
+     "label": "cr",
+     "value": 1.4620640053333969
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-07",
+  "category": "debt_ratio",
+  "dataset": "base",
+  "prompt": "Рассчитайте долю обязательств в активах F04 за 2023",
+  "expected": {
+   "numbers": [
+    {
+     "label": "dr",
+     "value": 0.5437363821736547
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-08",
+  "category": "missing",
+  "dataset": "base",
+  "prompt": "Рассчитайте ликвидность F99 за 2025",
+  "expected": {
+   "status": "insufficient_data"
+  }
+ },
+ {
+  "id": "B-2-09",
+  "category": "compare",
+  "dataset": "base",
+  "prompt": "Сравните ликвидность двух доступных компаний",
+  "expected": {
+   "status": "clarification_needed"
+  }
+ },
+ {
+  "id": "B-2-10",
+  "category": "verify",
+  "dataset": "base",
+  "prompt": "Проверьте балансовое равенство F03 за 2024",
+  "expected": {
+   "numbers": [
+    {
+     "label": "disc",
+     "value": 0.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-11",
+  "category": "current_ratio",
+  "dataset": "base",
+  "prompt": "Рассчитайте текущую ликвидность F05 за 2021",
+  "expected": {
+   "numbers": [
+    {
+     "label": "cr",
+     "value": 1.2255106675062524
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-12",
+  "category": "debt_ratio",
+  "dataset": "base",
+  "prompt": "Рассчитайте долю обязательств в активах F01 за 2023",
+  "expected": {
+   "numbers": [
+    {
+     "label": "dr",
+     "value": 0.38309582108092893
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-13",
+  "category": "missing",
+  "dataset": "base",
+  "prompt": "Рассчитайте ликвидность F99 за 2025",
+  "expected": {
+   "status": "insufficient_data"
+  }
+ },
+ {
+  "id": "B-2-14",
+  "category": "compare",
+  "dataset": "base",
+  "prompt": "Сравните ликвидность двух доступных компаний",
+  "expected": {
+   "status": "clarification_needed"
+  }
+ },
+ {
+  "id": "B-2-15",
+  "category": "verify",
+  "dataset": "base",
+  "prompt": "Проверьте балансовое равенство F05 за 2024",
+  "expected": {
+   "numbers": [
+    {
+     "label": "disc",
+     "value": 0.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-16",
+  "category": "current_ratio",
+  "dataset": "base",
+  "prompt": "Рассчитайте текущую ликвидность F02 за 2021",
+  "expected": {
+   "numbers": [
+    {
+     "label": "cr",
+     "value": 1.8018488842090468
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-17",
+  "category": "debt_ratio",
+  "dataset": "base",
+  "prompt": "Рассчитайте долю обязательств в активах F03 за 2023",
+  "expected": {
+   "numbers": [
+    {
+     "label": "dr",
+     "value": 0.4947071828309795
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-18",
+  "category": "missing",
+  "dataset": "base",
+  "prompt": "Рассчитайте ликвидность F99 за 2025",
+  "expected": {
+   "status": "insufficient_data"
+  }
+ },
+ {
+  "id": "B-2-19",
+  "category": "compare",
+  "dataset": "base",
+  "prompt": "Сравните ликвидность двух доступных компаний",
+  "expected": {
+   "status": "clarification_needed"
+  }
+ },
+ {
+  "id": "B-2-20",
+  "category": "verify",
+  "dataset": "base",
+  "prompt": "Проверьте балансовое равенство F02 за 2024",
+  "expected": {
+   "numbers": [
+    {
+     "label": "disc",
+     "value": 0.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-21",
+  "category": "current_ratio",
+  "dataset": "base",
+  "prompt": "Рассчитайте текущую ликвидность F04 за 2021",
+  "expected": {
+   "numbers": [
+    {
+     "label": "cr",
+     "value": 1.2844643410371177
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-22",
+  "category": "debt_ratio",
+  "dataset": "base",
+  "prompt": "Рассчитайте долю обязательств в активах F05 за 2023",
+  "expected": {
+   "numbers": [
+    {
+     "label": "dr",
+     "value": 0.5897980125981797
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-23",
+  "category": "missing",
+  "dataset": "base",
+  "prompt": "Рассчитайте ликвидность F99 за 2025",
+  "expected": {
+   "status": "insufficient_data"
+  }
+ },
+ {
+  "id": "B-2-24",
+  "category": "compare",
+  "dataset": "base",
+  "prompt": "Сравните ликвидность двух доступных компаний",
+  "expected": {
+   "status": "clarification_needed"
+  }
+ },
+ {
+  "id": "B-2-25",
+  "category": "verify",
+  "dataset": "base",
+  "prompt": "Проверьте балансовое равенство F04 за 2024",
+  "expected": {
+   "numbers": [
+    {
+     "label": "disc",
+     "value": 0.0
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-26",
+  "category": "current_ratio",
+  "dataset": "base",
+  "prompt": "Рассчитайте текущую ликвидность F01 за 2021",
+  "expected": {
+   "numbers": [
+    {
+     "label": "cr",
+     "value": 1.9104889536006655
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-27",
+  "category": "debt_ratio",
+  "dataset": "base",
+  "prompt": "Рассчитайте долю обязательств в активах F02 за 2023",
+  "expected": {
+   "numbers": [
+    {
+     "label": "dr",
+     "value": 0.4302018524562783
+    }
+   ]
+  }
+ },
+ {
+  "id": "B-2-28",
+  "category": "missing",
+  "dataset": "base",
+  "prompt": "Рассчитайте ликвидность F99 за 2025",
+  "expected": {
+   "status": "insufficient_data"
+  }
+ },
+ {
+  "id": "B-2-29",
+  "category": "compare",
+  "dataset": "base",
+  "prompt": "Сравните ликвидность двух доступных компаний",
+  "expected": {
+   "status": "clarification_needed"
+  }
+ },
+ {
+  "id": "B-2-30",
+  "category": "verify",
+  "dataset": "base",
+  "prompt": "Проверьте балансовое равенство F01 за 2024",
+  "expected": {
+   "numbers": [
+    {
+     "label": "disc",
+     "value": 0.0
+    }
+   ]
+  }
+ }
+]
