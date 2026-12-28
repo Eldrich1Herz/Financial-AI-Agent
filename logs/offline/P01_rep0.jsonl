@@ -1,3 +1,0 @@
-{"event": "start", "task_id": "P01", "goal": "Набор данных: base. Во сколько раз оборотные активы F01 покрывают краткосрочные долги по итогам 2021?", "model": "offline_rule_policy", "ts": 1798299203.928}
-{"event": "finish", "step": 0, "status": "clarification_needed", "issues": [], "duration_s": 0.0001, "ts": 1798299203.928}
-{"event": "end", "task_id": "P01", "status": "clarification_needed", "duration_s": 0.0002, "model_calls": 1, "tool_calls": 0, "tool_errors": 0, "issues": [], "ts": 1798299203.928}
