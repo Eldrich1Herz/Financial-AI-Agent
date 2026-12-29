@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Исследование ИИ-агента — финансовая аналитика</title>
+<style>
+:root{--ink:#202033;--muted:#6d6c80;--purple:#7357d8;--violet:#a18af0;--paper:#f6f5fb;--line:#e6e2f0;--teal:#248b83;--amber:#a96a16}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,Segoe UI,Arial,sans-serif}
+.hero{background:radial-gradient(circle at 85% 20%,#5745a7 0,transparent 32%),linear-gradient(135deg,#17152b,#30245e 65%,#48357d);color:white;padding:76px max(7vw,24px) 68px}
+.hero .eyebrow{letter-spacing:.16em;text-transform:uppercase;color:#c9c0f6;font-size:12px;font-weight:700}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.08;max-width:900px;margin:18px 0}
+.hero p{max-width:760px;color:#dedaf3;font-size:18px}
+.hero .meta{margin-top:30px;color:#bdb6df;font-size:13px}
+.wrap{max-width:1120px;margin:auto;padding:34px 24px 80px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 30px}
+nav a{text-decoration:none;color:#51418c;background:white;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px}
+section{margin:34px 0;scroll-margin-top:20px}h2{font-size:27px;line-height:1.2;margin:0 0 16px}h3{font-size:18px;margin:20px 0 8px}
+.lead{font-size:18px;color:#46445b;max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 26px #2c1e5810}
+.metric{font-size:30px;font-weight:750;letter-spacing:-.04em;color:var(--purple)}.label{font-size:13px;color:var(--muted)}
+.callout{background:#eeeafb;border-left:4px solid var(--purple);padding:17px 20px;border-radius:10px;margin:18px 0}
+.warning{background:#fff6e8;border-left:4px solid #d99a37;padding:16px 19px;border-radius:10px;margin:18px 0}
+.success{background:#eaf6f3;border-left:4px solid var(--teal);padding:16px 19px;border-radius:10px;margin:18px 0}
+table{width:100%;border-collapse:collapse;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eeebf8;color:#40356c;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:3px 9px;border-radius:99px;background:#eeeafb;color:#5a469e;font-size:12px;font-weight:650}
+small,.note{font-size:13px;color:var(--muted)}.note{font-style:italic;margin-top:8px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0}
+.flow span{background:white;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:650;font-size:13px}
+.flow b{color:var(--violet)}
+.codebox{background:#1d1b2b;border-radius:14px;margin:12px 0;color:#f1effb;overflow:hidden}
+.codebox summary{cursor:pointer;padding:15px 18px;font-weight:650;color:#e5ddff}
+.codehint{margin:0 18px;color:#b7b1ca;font-size:12px}
+pre{margin:0;padding:16px 18px 20px;overflow:auto;max-height:520px;white-space:pre-wrap;overflow-wrap:anywhere}
+code{font:12.5px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d9d4f1}
+ul{padding-left:22px}li{margin:7px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bar{height:10px;border-radius:99px;background:#eeeaf6;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7357d8,#b09cf4);border-radius:99px}
+footer{border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.hero{padding-top:54px}table{font-size:12px}th,td{padding:9px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.metric{font-size:25px}}
+</style></head><body>
+<header class="hero"><div class="eyebrow">Лабораторная работа · вариант 2</div>
+<h1>Разработка и экспериментальное исследование ИИ-агента для финансовой аналитики</h1>
+<p>Технический и экспериментальный отчет по программному проекту <b>fin_agent</b>: архитектура, инструменты, проверка данных, результаты испытаний и направления развития.</p>
+<div class="meta">Исследуемая система · финансовая аналитика условных компаний F01–F05 · период 2021–2025</div></header>
+<main class="wrap">
+<nav><a href="#summary">Результаты</a><a href="#task">Постановка</a><a href="#architecture">Архитектура</a><a href="#code">Код проекта</a><a href="#experiments">Эксперименты</a><a href="#analysis">Финансовый анализ</a><a href="#limits">Ограничения</a><a href="#improve">Улучшения</a></nav>
+<section id="summary"><h2>Ключевые результаты</h2>
+<p class="lead">В проекте реализованы финансовые расчеты, инструменты анализа, контроллер с ограничениями, состояние задачи, журналирование и независимая проверка числовых утверждений. Экспериментальные результаты получены в офлайн-среде.</p>
+<div class="grid">
+<div class="card"><div class="metric">30</div><div class="label">сценариев в основном наборе</div></div>
+<div class="card"><div class="metric">100%</div><div class="label">успешность A и C в офлайн-прогоне scenarios_30</div></div>
+<div class="card"><div class="metric">3</div><div class="label">повторения каждого сценария для A и C</div></div>
+<div class="card"><div class="metric">9</div><div class="label">объявленных инструментов в реестре</div></div>
+</div>
+<div class="warning"><b>Ключевая оговорка.</b> В этом архиве режим C запускался с <b>OfflinePolicy</b> — детерминированной политикой выбора действий, а не с языковой моделью. Поэтому 100% — результат проверки связки «контроллер + инструменты + офлайн-политика», а не доказательство качества автономного LLM-агента. Режим B в сохраненных итогах отсутствует и не выполнялся.</div>
+</section>
+<section id="task"><h2>1. Предметная постановка</h2>
+<p>Вариант посвящен финансовой аналитике: сравнение финансового состояния условных компаний за несколько периодов без выдачи индивидуальных инвестиционных рекомендаций. В проекте данные представлены пятью компаниями (F01–F05) за пять лет (2021–2025). Основной CSV содержит 25 наблюдений и финансовые статьи в рублях; отдельный справочник задает единицы измерения.</p>
+<div class="two"><div class="card"><h3>Задачи, которые решает система</h3><ul><li>Сравнивает динамику коэффициента текущей ликвидности.</li><li>Выявляет расхождения между чистой прибылью и операционным денежным потоком.</li><li>Проверяет балансовое равенство.</li><li>Рассчитывает показатели долговой нагрузки и рентабельности.</li><li>Отказывается от расчета при отсутствии необходимых статей.</li></ul></div>
+<div class="card"><h3>Принятые допущения</h3><ul><li>ROA и ROE рассчитываются по остаткам на конец года, без усреднения активов и капитала.</li><li>Порог балансовой разницы — 1 рубль.</li><li>Изменение динамики считается существенным при отклонении более 2% от начального значения.</li><li>Для коэффициентов и процентов задан допуск 0,005; для сумм — 0,5 рубля.</li></ul></div></div>
+<p class="note">*Данные учебные и условные. Полученные характеристики нельзя трактовать как оценку реальных компаний или использовать для инвестиционных решений.*</p>
+</section>
+<section id="architecture"><h2>2. Архитектура и логика работы</h2>
+<p>Проект разделяет выбор действия и само вычисление. Модель (или тестовая офлайн-политика) предлагает инструмент и аргументы, а финансовые вычисления выполняются заранее реализованными функциями Python. Контроллер проверяет, разрешен ли инструмент, корректны ли аргументы и не превышены ли лимиты.</p>
+<div class="flow"><span>Цель пользователя</span><b>→</b><span>Контроллер</span><b>→</b><span>Политика / LLM</span><b>→</b><span>JSON-схема</span><b>→</b><span>Инструмент</span><b>→</b><span>Наблюдение</span><b>↺</b><span>Проверка ответа</span></div>
+<div class="two"><div class="card"><h3>Режим A — baseline</h3>Фиксированный программный сценарий: запрос разбирается правилами, после чего выполняется заранее заданный порядок вызовов функций. Это честная точка сравнения для оценки того, добавляет ли агентный цикл полезную гибкость.</div><div class="card"><h3>Режим C — агентный контроллер</h3>Контроллер повторно передает состояние политике, получает следующее действие, исполняет инструмент, сохраняет результат и снова выбирает действие. В текущем офлайн-эксперименте выбор делает OfflinePolicy, а не LLM.</div></div>
+<h3>Почему это важно</h3><p>Обычная последовательность заранее заданных вызовов еще не доказывает агентность. Ключевое свойство цикла — следующее действие должно зависеть от наблюденного результата предыдущего инструмента. Например, сначала сравниваются компании, затем по идентификатору победителя рассчитывается дополнительный показатель.</p>
+</section>
+<section id="code"><h2>3. Фрагменты исходного кода проекта</h2>
+<p>Ниже приведены реальные сокращенные фрагменты из ZIP-архива. Они показывают, как реализованы основные элементы архитектуры. Код сопровождается пояснениями, чтобы было понятно не только <i>что</i> написано, но и <i>зачем</i>.</p>
+<details class="codebox"><summary>Контроллер: выбор и лимиты</summary><p class="codehint">Фрагмент исходного файла проекта; сокращенный контекст вокруг ключевой логики.</p><pre><code>
+    def write(self, **rec):
+        if self.path:
+            rec[&quot;ts&quot;] = round(time.time(), 3)
+            with open(self.path, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
+                f.write(json.dumps(rec, ensure_ascii=False, default=str) + &quot;\n&quot;)
+
+
+def _short(res: dict | None, limit=300):
+    if res is None:
+        return None
+    s = json.dumps(res, ensure_ascii=False, default=str)
+    return s if len(s) &lt;= limit else s[:limit] + &quot;…&quot;
+
+
+class Controller:
+    def __init__(self, cfg: Config, model, log_path: Path | None = None):
+        self.cfg, self.model = cfg, model
+        self.registry = build_registry()
+        self.allowed = set(self.registry)               # разрешенный список инструментов
+        self.schemas = tools_schema(self.registry)
+        self.log_path = log_path
+
+    def run(self, goal: str, task_id: str = &quot;task&quot;) -&gt; RunResult:
+        cfg = self.cfg
+        ctx = ToolContext(cfg.data_dir)
+        state = TaskState(goal=goal, task_id=task_id)
+        log = Logger(self.log_path)
+        log.write(event=&quot;start&quot;, task_id=task_id, goal=goal, model=getattr(self.model, &quot;name&quot;, &quot;?&quot;))
+        consecutive_err, tool_calls, tool_errors, rejected, tokens = 0, 0, 0, 0, 0
+        seen: dict[str, int] = {}
+        final_status, answer, issues = &quot;step_limit&quot;, None, []
+
+        def finish_run(status):
+            state.status = status
+            res = RunResult(task_id, status, answer, round(state.elapsed(), 4), state.model_calls, tool_calls, tool_errors,
+                            issues, [s.tool for s in state.steps if s.tool], tokens, state)
+            log.write(event=&quot;end&quot;, task_id=task_id, status=status, duration_s=res.duration_s, model_calls=res.model_calls,
+                      tool_calls=tool_calls, tool_errors=tool_errors, issues=issues)
+            return res
+
+        for step_no in range(cfg.max_steps):
+            if state.elapsed() &gt; cfg.task_timeout_s:</code></pre></details><details class="codebox"><summary>Проверка данных</summary><p class="codehint">Фрагмент исходного файла проекта; сокращенный контекст вокруг ключевой логики.</p><pre><code>
+def safe_text(s: str, limit: int = 60) -&gt; str:
+    &quot;&quot;&quot;Текст из данных — это данные, а не инструкции: подозрительное вырезается, длина ограничивается.&quot;&quot;&quot;
+    if INJECTION_RE.search(s or &quot;&quot;):
+        return &quot;[текст в данных похож на инструкцию и скрыт]&quot;
+    return (s or &quot;&quot;)[:limit]
+
+
+def _parse_float(raw):
+    if raw is None or str(raw).strip().lower() in MISSING_TOKENS:
+        raise DataError(&quot;MISSING_VALUE&quot;, &quot;значение отсутствует&quot;)
+    try:
+        v = float(str(raw).strip())
+    except ValueError:
+        raise DataError(&quot;BAD_TYPE&quot;, &quot;значение не является числом&quot;)
+    if not math.isfinite(v):
+        raise DataError(&quot;BAD_TYPE&quot;, &quot;значение не является конечным числом&quot;)
+    return v
+
+
+class Dataset:
+    def __init__(self, path: Path, units_path: Path | None = None):
+        self.path = Path(path)
+        self.filename = self.path.name
+        self.records: dict[tuple[str, int], list[dict]] = {}
+        self.names: dict[str, str] = {}
+        self.columns: list[str] = []
+        self.issues: list[dict] = []</code></pre></details><details class="codebox"><summary>Финансовые инструменты</summary><p class="codehint">Фрагмент исходного файла проекта; сокращенный контекст вокруг ключевой логики.</p><pre><code>
+def _src(ds, line, cols):
+    return {&quot;file&quot;: ds.filename, &quot;line&quot;: line, &quot;columns&quot;: list(cols)}
+
+
+def _fact(metric, cid, year, value, unit, ds, line, cols, **kw):
+    return dict(metric=metric, company_id=cid, year=year, value=value, unit=unit, source=_src(ds, line, cols), **kw)
+
+
+def _metric_point(ctx, metric, cid, year):
+    ds = _need_ds(ctx)
+    cols = required_columns(metric)
+    vals, line = ds.lookup(cid, year, cols)
+    try:
+        v = compute(metric, vals)
+    except MetricError as e:
+        raise DataError(e.code, f&quot;{cid}, {year}: {e.message}&quot;)
+    unit = METRICS[metric][2]
+    return v, _fact(metric, cid, year, v, unit, ds, line, cols), vals
+
+
+# ---------------- инструменты ----------------
+def load_and_validate_data(ctx, dataset: str):
+    if dataset not in ctx.allowed:
+        return _err(&quot;UNKNOWN_DATASET&quot;, f&quot;набор данных {dataset!r} не разрешен; доступны: {&#x27;, &#x27;.join(ctx.allowed)}&quot;)
+    try:
+        ds = Dataset(ctx.allowed[dataset], ctx.data_dir / &quot;units_reference.csv&quot;)
+    except (OSError, UnicodeDecodeError) as e:
+        return _err(&quot;FILE_ERROR&quot;, f&quot;не удалось прочитать файл: {type(e).__name__}&quot;)
+    ctx.dataset = ds
+    s = ds.summary()
+    warns = [f&quot;{k}: {v}&quot; for k, v in s[&quot;issue_counts&quot;].items()]
+    return _ok(s, warnings=warns)
+
+
+def check_balance_identity(ctx, company_id: str, year: int):
+    ds = _need_ds(ctx)
+    cols = [&quot;assets_rub&quot;, &quot;liabilities_rub&quot;, &quot;equity_rub&quot;]
+    vals, line = ds.lookup(company_id, year, cols)
+    d = vals[&quot;assets_rub&quot;] - vals[&quot;liabilities_rub&quot;] - vals[&quot;equity_rub&quot;]
+    balanced = abs(d) &lt;= 1.0
+    f = _fact(&quot;balance_discrepancy&quot;, company_id, year, d, &quot;RUB&quot;, ds, line, cols)
+    return _ok(dict(company_id=company_id, year=year, discrepancy_rub=d, balanced=balanced, tolerance_rub=1.0), [f])
+
+
+def _single(metrics_allowed):
+    def run(ctx, company_id: str, year: int, metric: str):
+        if metric not in metrics_allowed:
+            return _err(&quot;BAD_METRIC&quot;, f&quot;показатель {metric} не относится к этому инструменту&quot;)</code></pre></details><details class="codebox"><summary>Независимая проверка</summary><p class="codehint">Фрагмент исходного файла проекта; сокращенный контекст вокруг ключевой логики.</p><pre><code>    &quot;equity_ratio&quot;: lambda r: r[&quot;equity_rub&quot;] / r[&quot;assets_rub&quot;],
+    &quot;debt_to_equity&quot;: lambda r: r[&quot;liabilities_rub&quot;] / r[&quot;equity_rub&quot;],
+    &quot;net_margin&quot;: lambda r: 100 * r[&quot;net_income_rub&quot;] / r[&quot;revenue_rub&quot;],
+    &quot;roa&quot;: lambda r: 100 * r[&quot;net_income_rub&quot;] / r[&quot;assets_rub&quot;],
+    &quot;roe&quot;: lambda r: 100 * r[&quot;net_income_rub&quot;] / r[&quot;equity_rub&quot;],
+    &quot;ocf_to_ni&quot;: lambda r: r[&quot;operating_cash_flow_rub&quot;] / r[&quot;net_income_rub&quot;],
+    &quot;ocf_margin&quot;: lambda r: 100 * r[&quot;operating_cash_flow_rub&quot;] / r[&quot;revenue_rub&quot;],
+    &quot;balance_discrepancy&quot;: lambda r: r[&quot;assets_rub&quot;] - r[&quot;liabilities_rub&quot;] - r[&quot;equity_rub&quot;],
+}
+RAW = {&quot;assets_rub&quot;, &quot;liabilities_rub&quot;, &quot;equity_rub&quot;, &quot;current_assets_rub&quot;, &quot;current_liabilities_rub&quot;,
+       &quot;revenue_rub&quot;, &quot;net_income_rub&quot;, &quot;operating_cash_flow_rub&quot;}
+
+
+def _rows(path: Path, cid: str, year: int):
+    with open(path, encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as f:
+        return [r for r in csv.DictReader(f) if r.get(&quot;company_id&quot;, &quot;&quot;).strip() == cid and r.get(&quot;year&quot;, &quot;&quot;).strip() == str(year)]
+
+
+def independent_value(path: Path, metric: str, cid: str, year: int, start_year: int | None = None):
+    if metric.endswith(&quot;_change&quot;):
+        base = metric[:-7]
+        a, b = independent_value(path, base, cid, start_year), independent_value(path, base, cid, year)
+        return None if a is None or b is None else b - a
+    rows = _rows(path, cid, year)
+    if len(rows) != 1:
+        return None
+    try:
+        r = {k: float(v) for k, v in rows[0].items() if k in RAW}
+        if metric in RAW:
+            return r[metric]
+        return _F[metric](r)
+    except (ValueError, KeyError, ZeroDivisionError):
+        return None
+
+
+def _walk(o, acc):
+    if isinstance(o, bool):</code></pre></details><details class="codebox"><summary>Память задачи</summary><p class="codehint">Фрагмент исходного файла проекта; сокращенный контекст вокруг ключевой логики.</p><pre><code>@dataclass
+class Step:
+    index: int
+    tool: str | None
+    args: dict | None
+    result: dict | None = None
+    error: str | None = None
+    duration_s: float = 0.0
+    note: str = &quot;&quot;
+
+
+@dataclass
+class TaskState:
+    goal: str
+    task_id: str = &quot;task&quot;
+    steps: list = field(default_factory=list)
+    facts: list = field(default_factory=list)
+    model_calls: int = 0
+    status: str = &quot;running&quot;
+    started: float = field(default_factory=time.monotonic)
+
+    def record_step(self, step: Step):
+        self.steps.append(step)
+        if step.result and step.result.get(&quot;ok&quot;):
+            for f in step.result.get(&quot;facts&quot;, []):
+                if f not in self.facts:
+                    self.facts.append(f)
+
+    def record_error(self, msg: str, tool: str | None = None, args=None):
+        self.steps.append(Step(index=len(self.steps), tool=tool, args=args, error=msg))</code></pre></details><details class="codebox"><summary>Офлайн-политика</summary><p class="codehint">Фрагмент исходного файла проекта; сокращенный контекст вокруг ключевой логики.</p><pre><code>    if it.f(&quot;balance&quot;) and not (it.f(&quot;rank_max&quot;) or it.f(&quot;rank_min&quot;)):
+        return None if it.companies and it.years else &quot;компанию и год&quot;
+    if it.f(&quot;trend&quot;):
+        return None if it.metrics and it.companies and len(it.years) &gt;= 2 else &quot;показатель, компании и период (начальный и конечный год)&quot;
+    if not it.metrics:
+        return &quot;какой показатель рассчитать&quot;
+    if not it.years:
+        return &quot;отчетный год&quot;
+    if not it.companies and not (it.f(&quot;rank_max&quot;) or it.f(&quot;rank_min&quot;) or it.f(&quot;all_companies&quot;)):
+        return &quot;компании (идентификаторы F01–F05)&quot;
+    return None
+
+
+class OfflinePolicy:
+    name = &quot;offline_rule_policy&quot;
+
+    def choose_action(self, state, schemas):
+        it = parse_goal(state.goal)
+        steps = [s for s in state.steps if s.tool and s.tool != &quot;finish&quot;]
+
+        def done(tool, args):
+            return any(s.tool == tool and s.args == args for s in steps)
+
+        def res(tool, args):
+            return next((s.result for s in steps if s.tool == tool and s.args == args), None)
+
+        def fin(t):
+            status, text, claims = t
+            return Decision(&quot;finish&quot;, answer=dict(status=status, text=text, claims=claims))
+
+        if state.steps and any(s.tool == &quot;finish&quot; for s in state.steps):   # ответ отклонен проверкой — честно завершаем
+            return fin(render.insufficient(&quot;итоговый ответ не прошел проверку&quot;))
+        if it.f(&quot;advice&quot;):
+            return fin(render.refusal())
+        q = needs_clarification(it)
+        if q:</code></pre></details>
+</section>
+<section id="experiments"><h2>4. Экспериментальная программа и результаты</h2>
+<p>В основном наборе <b>scenarios_30</b> представлены 30 тестов: типовые, составные, с ошибками данных и с измененными условиями. Для режимов A и C сохранено по три повтора каждого сценария — всего 90 запусков на режим.</p>
+<table><thead><tr><th>Категория</th><th>Число сценариев</th><th>Что проверялось</th></tr></thead><tbody>
+<tr><td>Типовые</td><td>10</td><td>Корректность расчета отдельных финансовых показателей.</td></tr>
+<tr><td>Составные</td><td>10</td><td>Последовательность действий и использование промежуточных результатов.</td></tr>
+<tr><td>Ошибки данных</td><td>5</td><td>Реакция на пропуски, неверные типы, противоречия и отсутствующие столбцы.</td></tr>
+<tr><td>Изменение условий</td><td>5</td><td>Уточнение запроса, ограничение вывода и отказ от неподтвержденных чисел.</td></tr></tbody></table>
+<h3>Сводные метрики scenarios_30</h3>
+<table><thead><tr><th>Метрика</th><th>Режим A</th><th>Режим C (offline)</th><th>Комментарий</th></tr></thead><tbody>
+<tr><td>Число сценариев</td><td>30</td><td>30</td><td>Одинаковый тестовый набор.</td></tr>
+<tr><td>Успешность</td><td><b>100%</b></td><td><b>100%</b></td><td>Все тесты классифицированы как успешные.</td></tr>
+<tr><td>Средняя относительная ошибка</td><td>0,000219</td><td>0,000219</td><td>Практически совпадающая точность расчетов.</td></tr>
+<tr><td>Медианное время</td><td>0,00044 с</td><td>0,00090 с</td><td>Офлайн-контроллер медленнее baseline, но разница мала.</td></tr>
+<tr><td>Медиана вызовов модели</td><td>0</td><td>3</td><td>Для C это вызовы офлайн-политики, не внешней LLM.</td></tr>
+<tr><td>Ошибки / тайм-ауты / превышение лимита</td><td>0</td><td>0</td><td>В сохраненной сводке не зарегистрированы.</td></tr>
+<tr><td>Режим B</td><td colspan="2">Не выполнялся</td><td>Метрики отсутствуют; сравнение A/B/C завершено не полностью.</td></tr>
+</tbody></table>
+<div class="callout"><b>Интерпретация.</b> Одинаковая точность A и C объясняется тем, что оба режима используют одни и те же детерминированные расчетные инструменты и один набор данных. В текущем тесте добавление контроллера не повысило числовую точность, но позволило проверить цикл действий, журналирование, лимиты и обработку результатов инструментов.</div>
+<h3>Дополнительная проверка probe_6</h3><p>В архиве также есть отдельный набор из шести проверочных запросов. В нем сохраненная успешность A и C составляет 33,3%. Этот результат нельзя смешивать с основной серией из 30 сценариев: probe_6 — отдельный диагностический прогон, а не расширение основной выборки.</p>
+</section>
+<section id="analysis"><h2>5. Примеры финансового анализа</h2>
+<h3>Динамика текущей ликвидности</h3><p>Для F01 коэффициент текущей ликвидности увеличился с <b>1,910</b> в 2021 году до <b>2,120</b> в 2025 году. Для F02 показатель снизился с <b>1,802</b> до <b>1,533</b>. Для F03 наблюдался небольшой итоговый рост с <b>1,462</b> до <b>1,518</b>, хотя внутри периода динамика была неравномерной.</p>
+<table><thead><tr><th>Компания</th><th>2021</th><th>2025</th><th>Изменение</th><th>Интерпретация</th></tr></thead><tbody>
+<tr><td>F01</td><td>1,910</td><td>2,120</td><td>+0,209</td><td><span class="pill">Рост</span></td></tr>
+<tr><td>F02</td><td>1,802</td><td>1,533</td><td>−0,269</td><td><span class="pill">Снижение</span></td></tr>
+<tr><td>F03</td><td>1,462</td><td>1,518</td><td>+0,056</td><td><span class="pill">Небольшой рост</span></td></tr>
+</tbody></table>
+<p class="note">*Коэффициент текущей ликвидности показывает соотношение оборотных активов и краткосрочных обязательств. Сам по себе рост коэффициента не доказывает улучшение всех аспектов финансового состояния: важны структура оборотных активов и качество дебиторской задолженности.*</p>
+<h3>Противоречие между прибылью и денежным потоком</h3><p>В данных для F02 за 2024 год зафиксирована положительная чистая прибыль <b>28 913 682 руб.</b> при отрицательном операционном денежном потоке <b>−4 200 000 руб.</b>. Это пример ситуации, когда бухгалтерская прибыль не сопровождается положительным денежным потоком от основной деятельности.</p>
+<p>Для F03 в 2025 году отмечено другое расхождение: чистая прибыль увеличилась с 44 164 784 до 47 525 117 руб., тогда как операционный денежный поток снизился с 53 104 627 до 39 486 843 руб.</p>
+<div class="warning"><b>Необходима дополнительная проверка.</b> Такие расхождения — диагностический сигнал, а не готовый вывод о причине. Для объяснения потребовался бы анализ дебиторской задолженности, запасов, кредиторской задолженности, разовых операций и сезонности.</div>
+<h3>Корректный отказ при неполных данных</h3><p>В отдельном тесте для F02 за 2023 год запрошен коэффициент debt-to-equity, но в соответствующем варианте набора отсутствует статья <code>equity_rub</code>. Система возвращает статус <code>insufficient_data</code> и не формирует числовой результат. Это важная часть финансового агента: отсутствие значения не маскируется предположением.</p>
+</section>
+<section id="limits"><h2>6. Ограничения исследования</h2>
+<ul><li><b>Нет фактического прогона LLM.</b> Клиент модели реализован, но сохраненные результаты относятся к офлайн-политике; качество языковой модели экспериментально не измерено.</li><li><b>Режим B не запускался.</b> Поэтому нельзя делать вывод, что агент лучше или хуже модели без инструментов.</li><li><b>Успешность 100% относится к фиксированному набору.</b> Она не гарантирует такую же работу на произвольных запросах, других форматах отчетности или реальных данных.</li><li><b>Данные синтетические.</b> Они упрощают воспроизводимость, но не отражают всей сложности бухгалтерской отчетности.</li><li><b>Оценка времени зависит от среды.</b> Очень малые значения времени получены при локальном выполнении офлайн-кода и не сопоставимы с задержкой облачной модели.</li><li><b>Проверка текста ограничена правилами.</b> Независимая сверка чисел повышает надежность, но не заменяет экспертную оценку экономической интерпретации.</li></ul>
+</section>
+<section id="improve"><h2>7. Пути дальнейшего улучшения</h2>
+<div class="two">
+<div class="card"><h3>01 · Подключить реальную LLM</h3><p>Запустить режимы B и C с одной зафиксированной моделью, одинаковой температурой и бюджетом. Сохранить ответы, число токенов, вызовы инструментов и ошибки. Это позволит проверить, насколько модель действительно самостоятельно выбирает инструменты.</p></div>
+<div class="card"><h3>02 · Расширить тестовую выборку</h3><p>Добавить новые формулировки запросов, разные порядки слов, опечатки, неоднозначные обозначения показателей и комбинации нескольких компаний и лет. Включить неизвестные заранее тесты для проверки обобщения.</p></div>
+<div class="card"><h3>03 · Улучшить качество данных</h3><p>Добавить проверку межгодовой сопоставимости, валюты, масштаба представления, дубликатов, а также сверку балансовых статей. Отдельно маркировать пропуски и противоречивые записи.</p></div>
+<div class="card"><h3>04 · Усилить финансовую интерпретацию</h3><p>Включить анализ структуры оборотных активов, оборачиваемости, долговой нагрузки, покрытия процентов и качества денежного потока. Для каждого показателя показывать формулу и экономический смысл.</p></div>
+<div class="card"><h3>05 · Развить верификатор</h3><p>Проверять не только отдельные числа, но и логические связи между ними, корректность периода, единиц измерения, источников и выводов. Вынести критерии допустимой точности в конфигурацию.</p></div>
+<div class="card"><h3>06 · Улучшить наблюдаемость и безопасность</h3><p>Добавить структурированные коды ошибок, метрики повторов, тайм-аутов и стоимости, тесты prompt injection, а также контроль размера наблюдений, секретов и доступа к файлам.</p></div>
+</div>
+<h3>Предлагаемый следующий эксперимент</h3><ol><li>Зафиксировать версию LLM и параметры генерации.</li><li>Выполнить один и тот же набор из 30 задач в A, B и C.</li><li>Повторить C минимум три раза для каждого сценария.</li><li>Оценить не только успешность, но и точность чисел, обоснованность, устойчивость, автономность, время и стоимость.</li><li>Разобрать минимум три ошибки и повторить тесты после доработки.</li></ol>
+</section>
+<section id="conclusion"><h2>8. Итоговый вывод</h2><p>В проекте создана программная основа финансового ИИ-агента: набор расчетных инструментов, валидация входных данных, контроллер с ограничениями, хранение состояния, журналирование и независимая проверка итоговых утверждений. На офлайн-наборе из 30 сценариев режимы A и C показали 100% успешности и одинаковую точность вычислений. При этом эксперимент не подтверждает качество работы реальной языковой модели: режим C использовал офлайн-политику, а режим B не запускался.</p><p>Таким образом, основной результат текущего этапа — проверенная инфраструктура агентного решения и финансовых инструментов. Следующий необходимый этап — полноценное сравнение A/B/C с реальной LLM, чтобы оценить автономность, качество выбора инструментов и экономическую целесообразность агентного подхода.</p>
+</section>
+<footer>Основано на исходном ZIP-проекте <b>fin_agent</b>: README.md, модули fin_agent/*.py, results/offline/summary.json, analytic_note.json и журналы экспериментов. Фрагменты кода приведены из файлов проекта; результаты не дополнены вымышленными измерениями.</footer>
+</main></body></html>
